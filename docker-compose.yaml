@@ -27,10 +27,11 @@ services:
             - fleet_connection_string=Server=mssqlserver,1433;Database=Fleet;User Id=sa;Password=PwD1ADM#;TrustServerCertificate=True
             - users_connection_string=Server=mssqlserver,1433;Database=Users;User Id=sa;Password=PwD1ADM#;TrustServerCertificate=True
         entrypoint: >
-            sh -c "dotnet tool install --global dotnet-ef &&
-            export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/.dotnet/tools &&
-            echo \"Path set\" &&
-            dotnet-ef database update -v --no-build --project ./CompanyFleetManager/ --context FleetDatabaseContext &&
+            sh -c "dotnet tool install --global dotnet-ef || true; 
+            export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/.dotnet/tools;
+            echo \"Path set\" ;
+            dotnet restore ./CompanyFleetManager/CompanyFleetManager.csproj &&
+            dotnet-ef database update -v --project ./CompanyFleetManager/ --context FleetDatabaseContext &&
             echo \"Fleet migrations applied\" &&
             dotnet-ef database update -v --no-build --project ./CompanyFleetManager/ --context UsersDatabaseContext &&
             echo \"Users migrations applied\" &&
