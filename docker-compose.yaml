@@ -13,6 +13,11 @@ services:
             - mssql-data:/var/opt/mssql
         networks:
             - app-network
+        healthcheck:
+          test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'PwD1ADM#' -C -Q 'SELECT 1' || exit 1"]
+          interval: 5s
+          retries: 20
+          timeout: 5s
 
     aspnetcore:
         image: mcr.microsoft.com/dotnet/sdk:10.0
@@ -37,7 +42,8 @@ services:
             echo \"Users migrations applied\" &&
             exec dotnet ./CompanyFleetManagerWebMvc/bin/Release/net10.0/CompanyFleetManagerWebApp.dll"
         depends_on:
-            - mssql
+          mssql:
+            condition: service_healthy
         networks:
             - app-network
             
