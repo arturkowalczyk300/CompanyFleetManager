@@ -14,26 +14,10 @@ namespace CompanyFleetManager
         public virtual DbSet<Employee> Employees { get; set; }
         public virtual DbSet<Vehicle> Vehicles { get; set; }
         public virtual DbSet<Rental> Rentals { get; set; }
-        public static string ServerAddress { get; set; } = $"DESKTOP-1B6DSC3\\SQLEXPRESS";
-        public static string DatabaseName { get; set; } = "Fleet";
-        public static string ConnectionString { get; set; } = $"Server={ServerAddress};Database={DatabaseName};Trusted_Connection=True;Encrypt=False";
-
-        public FleetDatabaseContext()
-        {
-            
-        }
 
         public FleetDatabaseContext(DbContextOptions<FleetDatabaseContext> options) : base(options)
         {
 
-        }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlServer(ConnectionString);
-            }
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -34,10 +34,19 @@ namespace CompanyFleetManager
             builder.Services.AddControllers();
 
             //api controllers and database
-            builder.Services.AddDbContext<FleetDatabaseContext>();
+            var fleetDbConnectionString = builder.Configuration.GetConnectionString("FleetDb")
+                ?? throw new InvalidOperationException("Missing ConnectionStrings:FleetDb");
+
+            builder.Services.AddDbContext<FleetDatabaseContext>(options =>
+                options.UseSqlServer(fleetDbConnectionString));
             builder.Services.AddScoped<FleetDatabaseAccess>();
 
-            builder.Services.AddDbContext<UsersDatabaseContext>();
+
+            var usersDbConnectionString = builder.Configuration.GetConnectionString("UsersDb")
+                ?? throw new InvalidOperationException("Missing ConnectionStrings:UsersDb");
+
+            builder.Services.AddDbContext<UsersDatabaseContext>(options =>
+                options.UseSqlServer(usersDbConnectionString));
             builder.Services.AddScoped<UsersDatabaseAccess>();
 
             var app = builder.Build();
