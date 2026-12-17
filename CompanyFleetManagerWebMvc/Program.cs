@@ -15,16 +15,19 @@ namespace CompanyFleetManagerWebMvc
             var builder = WebApplication.CreateBuilder(args);
 
             // Add and configure web services
+            var baseUrl = builder.Configuration["Api:BaseUrl"]
+                ?? throw new InvalidOperationException("Missing Api:BaseUrl");
+
             builder.Services.AddScoped<WebServiceFleetApi>();
             builder.Services.AddHttpClient<WebServiceFleetApi>(client =>
             {
-                client.BaseAddress = new Uri("https://localhost:52819/api/fleet/");
+                client.BaseAddress = new Uri($"{baseUrl}/api/fleet/");
             });
 
             builder.Services.AddScoped<WebServiceAuthenticationApi>();
             builder.Services.AddHttpClient<WebServiceAuthenticationApi>(client =>
             {
-                client.BaseAddress = new Uri("https://localhost:52819/api/users/");
+                client.BaseAddress = new Uri($"{baseUrl}/api/users/");
             });
 
             // Add services to the container.
