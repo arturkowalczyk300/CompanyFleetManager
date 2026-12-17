@@ -29,8 +29,8 @@ services:
             - ./CompanyFleetManagerWebMvc/wwwroot:/app/wwwroot
         working_dir: /app
         environment:
-            - fleet_connection_string=Server=mssqlserver,1433;Database=Fleet;User Id=sa;Password=PwD1ADM#;TrustServerCertificate=True
-            - users_connection_string=Server=mssqlserver,1433;Database=Users;User Id=sa;Password=PwD1ADM#;TrustServerCertificate=True
+            - ConnectionStrings__FleetDb=Server=mssqlserver,1433;Database=Fleet;User Id=sa;Password=PwD1ADM#;TrustServerCertificate=True
+            - ConnectionStrings__UsersDb=Server=mssqlserver,1433;Database=Users;User Id=sa;Password=PwD1ADM#;TrustServerCertificate=True
         entrypoint: >
             sh -c "dotnet tool install --global dotnet-ef || true; 
             export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/.dotnet/tools;
