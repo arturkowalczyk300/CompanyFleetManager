@@ -19,9 +19,9 @@ services:
           retries: 20
           timeout: 5s
 
-    aspnetcore:
+    aspnetcore_mvc_client:
         image: mcr.microsoft.com/dotnet/sdk:10.0
-        container_name: aspnetcoreapp
+        container_name: aspnetcore_mvc_client
         ports:
             - "5000:8080"
         volumes:
@@ -44,9 +44,30 @@ services:
         depends_on:
           mssql:
             condition: service_healthy
+          aspnetcore_api:
+            condition: service_healthy
         networks:
             - app-network
             
+            
+    aspnetcore_api:
+        image: mcr.microsoft.com/dotnet/sdk:10.0
+        container_name: aspnetcore_api
+        volumes:
+            - .:/app
+        working_dir: /app/CompanyFleetManager
+        command: ["dotnet", "run", "--no-launch-profile", "--urls", "http://0.0.0.0:8080"]
+        environment: 
+            - ConnectionStrings__FleetDb=Server=mssqlserver,1433;Database=Fleet;User Id=sa;Password=PwD1ADM#;TrustServerCertificate=True
+            - ConnectionStrings__UsersDb=Server=mssqlserver,1433;Database=Users;User Id=sa;Password=PwD1ADM#;TrustServerCertificate=True
+            - CFM_ADMIN_EMAIL=testemail@testdomain.com
+            - CFM_ADMIN_PASSWORD=testPassword#@$K!!
+        depends_on:
+            mssql:
+                condition: service_healthy
+        networks:
+            - app-network
+    
 volumes:
     mssql-data:
     
