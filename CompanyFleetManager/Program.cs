@@ -49,7 +49,15 @@ namespace CompanyFleetManager
                 options.UseSqlServer(usersDbConnectionString));
             builder.Services.AddScoped<UsersDatabaseAccess>();
 
+
+            builder.Services.AddHealthChecks();
+
+
             var app = builder.Build();
+
+
+            app.MapHealthChecks("/health");
+
 
             // add admin account if not already created
             using (var scope = app.Services.CreateScope())
